@@ -1,0 +1,261 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: oklch(97% 0.012 75);
+    --surface: oklch(99% 0.004 75);
+    --border: oklch(90% 0.015 75);
+    --text: oklch(24% 0.02 55);
+    --text-muted: oklch(52% 0.02 60);
+    --accent: oklch(52% 0.14 40);
+    --accent-hover: oklch(46% 0.14 40);
+    --accent-tint: oklch(93% 0.035 40);
+    --warn: oklch(48% 0.16 25);
+    --warn-tint: oklch(93% 0.04 25);
+    --warn-border: oklch(78% 0.08 25);
+    --open-text: oklch(45% 0.10 80);
+    --open-tint: oklch(93% 0.05 85);
+    --open-border: oklch(78% 0.09 85);
+    --role-server: oklch(55% 0.10 70);
+    --role-server-tint: oklch(93% 0.035 70);
+    --role-bartender: oklch(50% 0.09 210);
+    --role-bartender-tint: oklch(93% 0.03 210);
+    --role-host: oklch(52% 0.10 145);
+    --role-host-tint: oklch(93% 0.035 145);
+    --role-cook: oklch(54% 0.11 95);
+    --role-cook-tint: oklch(93% 0.04 95);
+    --role-support: oklch(50% 0.09 295);
+    --role-support-tint: oklch(93% 0.03 295);
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:'Public Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);}
+  a{color:var(--accent);text-decoration:none;}
+  a:hover{color:var(--accent-hover);}
+  button{font-family:inherit;cursor:pointer;}
+</style>
+</helmet>
+
+<div style="display:flex;width:1440px;min-height:940px;background:var(--bg);">
+
+  <div style="display:flex;flex-direction:column;width:220px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);padding:24px 16px;justify-content:space-between;">
+    <div style="display:flex;flex-direction:column;gap:24px;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div style="width:32px;height:32px;border-radius:8px;background:var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <span style="color:#fff;font-weight:800;font-size:16px;">S</span>
+        </div>
+        <span style="font-weight:800;font-size:18px;letter-spacing:-0.01em;">Shiftly</span>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:2px;padding:10px 12px;background:var(--bg);border-radius:10px;">
+        <span style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.04em;">Location</span>
+        <span style="font-size:14px;font-weight:700;">Amber &amp; Oak</span>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:4px;">
+        <div style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:9px;color:var(--text-muted);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="2"/><rect x="13" y="3" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="2"/><rect x="3" y="13" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="2"/><rect x="13" y="13" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="2"/></svg>
+          <span style="font-size:14px;font-weight:600;">Dashboard</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:9px;background:var(--accent-tint);color:var(--accent);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="2"/><path d="M3 9h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span style="font-size:14px;font-weight:700;">Schedule</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:9px;color:var(--text-muted);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="17" cy="9" r="2.4" stroke="currentColor" stroke-width="2"/><path d="M15.5 14a5 5 0 015.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span style="font-size:14px;font-weight:600;">Staff</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:9px;color:var(--text-muted);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 20V10M12 20V4M19 20v-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span style="font-size:14px;font-weight:600;">Reports</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:9px;color:var(--text-muted);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span style="font-size:14px;font-weight:600;">Settings</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <a href="#" style="font-size:12px;color:var(--text-muted);">1 location &middot; Upgrade</a>
+      <div style="display:flex;align-items:center;gap:10px;padding-top:12px;border-top:1px solid var(--border);">
+        <div style="width:32px;height:32px;border-radius:50%;background:var(--role-support-tint);display:flex;align-items:center;justify-content:center;color:var(--role-support);font-weight:800;font-size:13px;flex-shrink:0;">DW</div>
+        <div style="display:flex;flex-direction:column;">
+          <span style="font-size:13px;font-weight:700;">Dana Whitfield</span>
+          <span style="font-size:11px;color:var(--text-muted);">Owner</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="flex:1;display:flex;flex-direction:column;padding:28px 32px;gap:18px;">
+
+    <div style="display:flex;align-items:center;justify-content:space-between;">
+      <div style="display:flex;align-items:center;gap:16px;">
+        <h1 style="margin:0;font-size:22px;font-weight:800;">Schedule</h1>
+        <div style="display:flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:6px 8px;">
+          <button style="border:none;background:none;padding:4px;display:flex;color:var(--text-muted);">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <span style="font-size:14px;font-weight:700;padding:0 4px;">Mar 9 &ndash; Mar 15</span>
+          <button style="border:none;background:none;padding:4px;display:flex;color:var(--text-muted);">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 16px;font-size:14px;font-weight:700;color:var(--text);">Copy last week</button>
+        <button style="background:var(--accent);border:none;border-radius:8px;padding:10px 18px;font-size:14px;font-weight:800;color:#fff;">Publish schedule</button>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:12px;">
+      <div style="flex:1.3;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 18px;display:flex;flex-direction:column;gap:6px;">
+        <span style="font-size:12px;color:var(--text-muted);font-weight:600;">Scheduled labor</span>
+        <span style="font-size:21px;font-weight:800;">$4,215 <span style="font-size:12px;font-weight:600;color:var(--text-muted);">of $4,500 budget</span></span>
+        <div style="height:6px;border-radius:3px;background:var(--border);overflow:hidden;">
+          <div style="height:100%;width:94%;background:var(--accent);border-radius:3px;"></div>
+        </div>
+      </div>
+      <div style="flex:1;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 18px;display:flex;flex-direction:column;gap:6px;justify-content:center;">
+        <span style="font-size:12px;color:var(--text-muted);font-weight:600;">Shifts this week</span>
+        <span style="font-size:21px;font-weight:800;">33 <span style="font-size:13px;font-weight:600;color:var(--text-muted);">scheduled</span></span>
+      </div>
+      <div style="flex:1;background:var(--warn-tint);border:1px solid var(--warn-border);border-radius:12px;padding:14px 18px;display:flex;align-items:center;gap:12px;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" style="color:var(--warn);flex-shrink:0;"><path d="M12 9v4M12 17h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div style="display:flex;flex-direction:column;">
+          <span style="font-size:13px;font-weight:800;color:var(--warn);">1 compliance warning</span>
+          <span style="font-size:11px;color:var(--warn);opacity:0.8;">Review before publishing</span>
+        </div>
+      </div>
+      <div style="flex:1;background:var(--open-tint);border:1px solid var(--open-border);border-radius:12px;padding:14px 18px;display:flex;align-items:center;gap:12px;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" style="color:var(--open-text);flex-shrink:0;"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <div style="display:flex;flex-direction:column;">
+          <span style="font-size:13px;font-weight:800;color:var(--open-text);">1 open shift</span>
+          <span style="font-size:11px;color:var(--open-text);opacity:0.8;">Needs coverage</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:18px;padding:2px 4px;">
+      <div style="display:flex;align-items:center;gap:6px;"><span style="width:9px;height:9px;border-radius:50%;background:var(--role-server);display:inline-block;"></span><span style="font-size:12px;color:var(--text-muted);font-weight:600;">Server</span></div>
+      <div style="display:flex;align-items:center;gap:6px;"><span style="width:9px;height:9px;border-radius:50%;background:var(--role-bartender);display:inline-block;"></span><span style="font-size:12px;color:var(--text-muted);font-weight:600;">Bartender</span></div>
+      <div style="display:flex;align-items:center;gap:6px;"><span style="width:9px;height:9px;border-radius:50%;background:var(--role-host);display:inline-block;"></span><span style="font-size:12px;color:var(--text-muted);font-weight:600;">Host</span></div>
+      <div style="display:flex;align-items:center;gap:6px;"><span style="width:9px;height:9px;border-radius:50%;background:var(--role-cook);display:inline-block;"></span><span style="font-size:12px;color:var(--text-muted);font-weight:600;">Line cook</span></div>
+      <div style="display:flex;align-items:center;gap:6px;"><span style="width:9px;height:9px;border-radius:50%;background:var(--role-support);display:inline-block;"></span><span style="font-size:12px;color:var(--text-muted);font-weight:600;">Support</span></div>
+    </div>
+
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;">
+
+      <div style="display:grid;grid-template-columns:200px repeat(7,1fr);border-bottom:1px solid var(--border);">
+        <div></div>
+        <div style="padding:10px 6px;text-align:center;"><div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.03em;font-weight:700;">Mon</div><div style="font-size:13px;font-weight:800;">Mar 9</div></div>
+        <div style="padding:10px 6px;text-align:center;"><div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.03em;font-weight:700;">Tue</div><div style="font-size:13px;font-weight:800;">Mar 10</div></div>
+        <div style="padding:10px 6px;text-align:center;"><div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.03em;font-weight:700;">Wed</div><div style="font-size:13px;font-weight:800;">Mar 11</div></div>
+        <div style="padding:10px 6px;text-align:center;"><div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.03em;font-weight:700;">Thu</div><div style="font-size:13px;font-weight:800;">Mar 12</div></div>
+        <div style="padding:10px 6px;text-align:center;"><div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.03em;font-weight:700;">Fri</div><div style="font-size:13px;font-weight:800;">Mar 13</div></div>
+        <div style="padding:10px 6px;text-align:center;"><div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.03em;font-weight:700;">Sat</div><div style="font-size:13px;font-weight:800;">Mar 14</div></div>
+        <div style="padding:10px 6px;text-align:center;"><div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.03em;font-weight:700;">Sun</div><div style="font-size:13px;font-weight:800;">Mar 15</div></div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:200px repeat(7,1fr);border-bottom:1px solid var(--border);">
+        <div style="display:flex;align-items:center;gap:10px;padding:10px 16px;border-right:1px solid var(--border);">
+          <div style="width:30px;height:30px;border-radius:50%;background:var(--role-server-tint);color:var(--role-server);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0;">MD</div>
+          <div style="display:flex;flex-direction:column;"><span style="font-size:13px;font-weight:700;">Maria Delgado</span><span style="font-size:11px;color:var(--role-server);font-weight:700;">Server</span></div>
+        </div>
+        <div style="padding:6px;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--border);"><div style="width:100%;background:var(--role-server-tint);border-radius:8px;padding:6px 8px;text-align:center;"><span style="font-size:12px;font-weight:700;color:var(--role-server);">4p&ndash;10p</span></div></div>
+        <div style="padding:6px;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--border);"><span style="font-size:12px;color:var(--text-muted);">&mdash;</span></div>
+        <div style="padding:6px;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--border);"><div style="width:100%;background:var(--role-server-tint);border-radius:8px;padding:6px 8px;text-align:center;"><span style="font-size:12px;font-weight:700;color:var(--role-server);">4p&ndash;10p</span></div></div>
+        <div style="padding:6px;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--border);"><div style="width:100%;background:var(--role-server-tint);border-radius:8px;padding:6px 8px;text-align:center;"><span style="font-size:12px;font-weight:700;color:var(--role-server);">4p&ndash;10p</span></div></div>
+        <div style="padding:6px;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--border);"><div style="width:100%;background:var(--role-server-tint);border-radius:8px;padding:6px 8px;text-align:center;"><span style="font-size:12px;font-weight:700;color:var(--role-server);">5p&ndash;11p</span></div></div>
+        <div style="padding:6px;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--border);"><div style="width:100%;background:var(--role-server-tint);border-radius:8px;padding:6px 8px;text-align:center;"><span style="font-size:12px;font-weight:700;color:var(--role-server);">12p&ndash;6p</span></div></div>
+        <div style="padding:6px;display:flex;align-items:center;justify-content:center;"><span style="font-size:12px;color:var(--text-muted);">&mdash;</span></div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:200px repeat(7,1fr);border-bottom:1px solid var(--border);">
+        <div style="display:flex;align-items:center;gap:10px;padding:10px 16px;border-right:1px solid var(--border);">
+          <div style="width:30px;height:30px;border-radius:50%;background:var(--role-bartender-tint);color:var(--role-bartender);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0;">JN</div>
+          <div style="display:flex;flex-direction:column;"><span style="font-size:13px;font-weight:700;">Jake Nguyen</span><span style="font-size:11px;color:var(--role-bartender);font-weight:700;">Bartender</span></div>
+        </div>
+        <div style="padding:6px;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--border);"><span style="font-size:12px;color:var(--text-muted);">&mdash;</span></div>
+        <div style="padding:6px;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--border);"><div style="width:100%;background:var(--role-bartender-tint);border-radius:8px;padding:6px 8px;text-align:center;"><span style="font-size:12px;font-weight:700;color:var(--role-bartender);">5p&ndash;11p</span></div></div>
+        <div style="padding:6px;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--border);"><div style="width:100%;background:var(--role-bartender-tint);border-radius:8px;padding:6px 8px;text-align:center;"><span style="font-size:12px;font-weight:700;color:var(--role-bartender);">5p&ndash;11p</span></div></div>
+        <div style="padding:6px;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--border);"><span style="font-size:12px;color:var(--text-muted);">&mdash;</span></div>
+        <div style="padding:6px;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--border);"><div style="width:100%;background:var(--role-bartender-tint);border-radius:8px;padding:6px 8px;text-align:center;"><span style="font-size:12px;font-weight:700;color:var(--role-bartender);">6p&ndash;1a</span></div></div>
+        <div style="padding:6px;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--border);">
+          <div style="width:100%;background:var(--role-bartender-tint);border:2px solid var(--warn);border-radius:8px;padding:5px 8px;text-align:center;position:relative;">
+            <div style="position:absolute;top:-7px;right:-7px;width:16px;height:16px;border-radius:50%;background:var(--warn);display:flex;align-items:center;justify-content:center;">
+              <span style="color:#fff;font-size:11px;font-weight:800;line-height:1;">!</span>
+            </div>
+            <span style="font-size:12px;font-weight:700;color:var(--role-bartender);">8a&ndash;2p</span>
+          </div>
+        </div>
+        <div style="padding:6px;display:flex;align-items:center;justify-content:center;"><span style="font-size:12px;color:var(--text-muted);">&mdash;</span></div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:200px repeat(7,1fr);border-bottom:1px solid var(--border);">
+        <div style="display:flex;align-items:center;gap:10px;padding:10px 16px;border-right:1px solid var(--border);">
+          <div style="width:30px;height:30px;border-radius:50%;background:var(--role-host-tint);color:var(--role-host);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0;">PS</div>
+          <div style="display:flex;flex-direction:column;"><span style="font-size:13px;font-weight:700;">Priya Shah</span><span style="font-size:11px;color:var(--role-host);font-weight:700;">Host</span></div>
+        </div>
+        <div style="padding:6px;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--border);"><div style="width:100%;background:var(--role-host-tint);border-radius:8px;padding:6px 8px;text-align:center;"><span style="font-size:12px;font-weight:700;color:var(--role-host);">4p&ndash;9p</span></div></div>
+        <div style="padding:6px;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--border);"><div style="width:100%;background:var(--role-host-tint);border-radius:8px;padding:6px 8px;text-align:center;"><span style="font-size:12px;font-weight:700;color:var(--role-host);">4p&ndash;9p</span></div></div>
+        <div style="padding:6px;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--border);"><span style="font-size:12px;color:var(--text-muted);">&mdash;</span></div>
+        <div style="padding:6px;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--border);"><div style="width:100%;background:var(--role-host-tint);border-radius:8px;padding:6px 8px;text-align:center;"><span style="font-size:12px;font-weight:700;color:var(--role-host);">4p&ndash;9p</span></div></div>
+        <div style="padding:6px;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--border);"><div style="width:100%;background:var(--role-host-tint);border-radius:8px;padding:6px 8px;text-align:center;"><span style="font-size:12px;font-weight:700;color:var(--role-host);">4p&ndash;9p</span></div></div>
+        <div style="padding:6px;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--border);"><div style="width:100%;background:var(--role-host-tint);border-radius:8px;padding:6px 8px;text-align:center;"><span style="font-size:12px;font-weight:700;color:var(--role-host);">12p&ndash;6p</span></div></div>
+        <div style="padding:6px;display:flex;align-items:center;justify-content:center;"><div style="width:100%;background:var(--role-host-tint);border-radius:8px;padding:6px 8px;text-align:center;"><span style="font-size:12px;font-weight:700;color:var(--role-host);">12p&ndash;6p</span></div></div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:200px repeat(7,1fr);border-bottom:1px solid var(--border);">
+        <div style="display:flex;align-items:center;gap:10px;padding:10px 16px;border-right:1px solid var(--border);">
+          <div style="width:30px;height:30px;border-radius:50%;background:var(--role-cook-tint);color:var(--role-cook);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0;">TO</div>
+          <div style="display:flex;flex-direction:column;"><span style="font-size:13px;font-weight:700;">Tom O'Brien</span><span style="font-size:11px;color:var(--role-cook);font-weight:700;">Line cook</span></div>
+        </div>
+        <div style="padding:6px;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--border);"><div style="width:100%;background:var(--role-cook-tint);border-radius:8px;padding:6px 8px;text-align:center;"><span style="font-size:12px;font-weight:700;color:var(--role-cook);">3p&ndash;10p</span></div></div>
+        <div style="padding:6px;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--border);"><div style="width:100%;background:var(--role-cook-tint);border-radius:8px;padding:6px 8px;text-align:center;"><span style="font-size:12px;font-weight:700;color:var(--role-cook);">3p&ndash;10p</span></div></div>
+        <div style="padding:6px;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--border);"><div style="width:100%;background:var(--role-cook-tint);border-radius:8px;padding:6px 8px;text-align:center;"><span style="font-size:12px;font-weight:700;color:var(--role-cook);">3p&ndash;10p</span></div></div>
+        <div style="padding:6px;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--border);"><span style="font-size:12px;color:var(--text-muted);">&mdash;</span></div>
+        <div style="padding:6px;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--border);"><div style="width:100%;background:var(--role-cook-tint);border-radius:8px;padding:6px 8px;text-align:center;"><span style="font-size:12px;font-weight:700;color:var(--role-cook);">3p&ndash;11p</span></div></div>
+        <div style="padding:6px;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--border);"><div style="width:100%;background:var(--role-cook-tint);border-radius:8px;padding:6px 8px;text-align:center;"><span style="font-size:12px;font-weight:700;color:var(--role-cook);">11a&ndash;7p</span></div></div>
+        <div style="padding:6px;display:flex;align-items:center;justify-content:center;"><div style="width:100%;background:var(--role-cook-tint);border-radius:8px;padding:6px 8px;text-align:center;"><span style="font-size:12px;font-weight:700;color:var(--role-cook);">11a&ndash;7p</span></div></div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:200px repeat(7,1fr);">
+        <div style="display:flex;align-items:center;gap:10px;padding:10px 16px;border-right:1px solid var(--border);">
+          <div style="width:30px;height:30px;border-radius:50%;background:var(--role-support-tint);color:var(--role-support);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0;">AC</div>
+          <div style="display:flex;flex-direction:column;"><span style="font-size:13px;font-weight:700;">Ana Cruz</span><span style="font-size:11px;color:var(--role-support);font-weight:700;">Support</span></div>
+        </div>
+        <div style="padding:6px;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--border);"><span style="font-size:12px;color:var(--text-muted);">&mdash;</span></div>
+        <div style="padding:6px;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--border);"><div style="width:100%;background:var(--role-support-tint);border-radius:8px;padding:6px 8px;text-align:center;"><span style="font-size:12px;font-weight:700;color:var(--role-support);">4p&ndash;10p</span></div></div>
+        <div style="padding:6px;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--border);"><div style="width:100%;background:var(--role-support-tint);border-radius:8px;padding:6px 8px;text-align:center;"><span style="font-size:12px;font-weight:700;color:var(--role-support);">4p&ndash;10p</span></div></div>
+        <div style="padding:6px;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--border);"><div style="width:100%;background:var(--role-support-tint);border-radius:8px;padding:6px 8px;text-align:center;"><span style="font-size:12px;font-weight:700;color:var(--role-support);">4p&ndash;10p</span></div></div>
+        <div style="padding:6px;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--border);"><div style="width:100%;background:var(--role-support-tint);border-radius:8px;padding:6px 8px;text-align:center;"><span style="font-size:12px;font-weight:700;color:var(--role-support);">5p&ndash;11p</span></div></div>
+        <div style="padding:6px;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--border);">
+          <div style="width:100%;background:var(--open-tint);border:1.5px dashed var(--open-border);border-radius:8px;padding:6px 4px;text-align:center;">
+            <span style="font-size:11px;font-weight:800;color:var(--open-text);">Open &middot; 6p&ndash;12a</span>
+          </div>
+        </div>
+        <div style="padding:6px;display:flex;align-items:center;justify-content:center;"><div style="width:100%;background:var(--role-support-tint);border-radius:8px;padding:6px 8px;text-align:center;"><span style="font-size:12px;font-weight:700;color:var(--role-support);">12p&ndash;6p</span></div></div>
+      </div>
+
+    </div>
+
+    <div style="background:var(--warn-tint);border:1px solid var(--warn-border);border-radius:12px;padding:12px 16px;display:flex;align-items:center;gap:12px;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="color:var(--warn);flex-shrink:0;"><path d="M12 9v4M12 17h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span style="font-size:13px;color:var(--warn);flex:1;"><strong>Jake Nguyen &mdash; Saturday 8:00a shift</strong> starts only 7h after Friday's 1:00a close. Minimum rest required by local fair-workweek rules is 10h.</span>
+      <button style="background:var(--surface);border:1px solid var(--warn-border);border-radius:8px;padding:8px 14px;font-size:12px;font-weight:700;color:var(--warn);flex-shrink:0;">Reschedule shift</button>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+</body>
+</html>

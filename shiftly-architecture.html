@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shiftly Architecture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: oklch(98% 0.004 260);
+    --surface: oklch(100% 0 0);
+    --surface-2: oklch(96% 0.005 260);
+    --border: oklch(88% 0.012 260);
+    --text: oklch(20% 0.015 260);
+    --text-muted: oklch(48% 0.014 260);
+
+    --accent: oklch(52% 0.14 40);
+    --accent-soft: oklch(93% 0.03 40);
+    --data: oklch(48% 0.09 300);
+    --data-soft: oklch(93% 0.03 300);
+    --external: oklch(50% 0.07 250);
+    --external-soft: oklch(93% 0.02 250);
+    --planned: oklch(50% 0.12 85);
+    --planned-soft: oklch(94% 0.035 85);
+  }
+
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg: oklch(18% 0.012 260);
+      --surface: oklch(23% 0.014 260);
+      --surface-2: oklch(27% 0.014 260);
+      --border: oklch(34% 0.014 260);
+      --text: oklch(94% 0.006 260);
+      --text-muted: oklch(68% 0.014 260);
+
+      --accent: oklch(70% 0.15 40);
+      --accent-soft: oklch(32% 0.06 40);
+      --data: oklch(72% 0.10 300);
+      --data-soft: oklch(32% 0.06 300);
+      --external: oklch(72% 0.08 250);
+      --external-soft: oklch(32% 0.045 250);
+      --planned: oklch(74% 0.12 85);
+      --planned-soft: oklch(34% 0.06 85);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg: oklch(18% 0.012 260);
+    --surface: oklch(23% 0.014 260);
+    --surface-2: oklch(27% 0.014 260);
+    --border: oklch(34% 0.014 260);
+    --text: oklch(94% 0.006 260);
+    --text-muted: oklch(68% 0.014 260);
+
+    --accent: oklch(70% 0.15 40);
+    --accent-soft: oklch(32% 0.06 40);
+    --data: oklch(72% 0.10 300);
+    --data-soft: oklch(32% 0.06 300);
+    --external: oklch(72% 0.08 250);
+    --external-soft: oklch(32% 0.045 250);
+    --planned: oklch(74% 0.12 85);
+    --planned-soft: oklch(34% 0.06 85);
+  }
+
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    line-height:1.55;
+  }
+  .mono{font-family:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;}
+  main{max-width:1180px;margin:0 auto;padding:64px 28px 96px;}
+
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;
+    font-weight:500;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin:0 0 14px;
+  }
+  h1{
+    font-size:clamp(28px,4vw,40px);
+    font-weight:700;
+    letter-spacing:-0.015em;
+    margin:0 0 18px;
+    text-wrap:balance;
+  }
+  .intro{
+    max-width:70ch;
+    font-size:16.5px;
+    color:var(--text-muted);
+    margin:0 0 8px;
+  }
+  .intro strong{color:var(--text);font-weight:600;}
+
+  section{margin-top:72px;}
+  h2{
+    font-size:13px;
+    font-weight:600;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--text-muted);
+    margin:0 0 20px;
+    padding-bottom:14px;
+    border-bottom:1px solid var(--border);
+  }
+
+  figure{margin:0;}
+  .diagram-frame{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:20px;
+    overflow-x:auto;
+  }
+  figure svg{display:block;width:100%;height:auto;max-width:1280px;margin:0 auto;}
+  figcaption{
+    margin-top:14px;
+    font-size:13.5px;
+    color:var(--text-muted);
+    max-width:75ch;
+  }
+
+  table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:14.5px;
+  }
+  th{
+    text-align:left;
+    font-size:11.5px;
+    font-weight:600;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    color:var(--text-muted);
+    padding:0 14px 10px;
+    border-bottom:1px solid var(--border);
+  }
+  td{
+    padding:14px;
+    border-bottom:1px solid var(--border);
+    vertical-align:top;
+  }
+  tr:last-child td{border-bottom:none;}
+  td:first-child, th:first-child{padding-left:0;}
+  td:last-child, th:last-child{padding-right:0;}
+  .svc-name{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:13.5px;white-space:nowrap;}
+  .svc-desc{color:var(--text-muted);}
+  .badge{
+    display:inline-block;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10.5px;
+    font-weight:600;
+    letter-spacing:0.03em;
+    padding:2px 8px;
+    border-radius:20px;
+    margin-top:6px;
+  }
+  .badge-v1{background:var(--accent-soft);color:var(--accent);}
+  .badge-tier2{background:var(--planned-soft);color:var(--planned);}
+
+  .decisions{
+    display:flex;
+    flex-direction:column;
+    gap:0;
+    border:1px solid var(--border);
+    border-radius:12px;
+    overflow:hidden;
+    background:var(--surface);
+  }
+  .decision{
+    display:grid;
+    grid-template-columns:220px 1fr;
+    gap:24px;
+    padding:20px 22px;
+    border-bottom:1px solid var(--border);
+  }
+  .decision:last-child{border-bottom:none;}
+  .decision dt{
+    font-size:14px;
+    font-weight:600;
+    color:var(--text);
+  }
+  .decision dd{
+    margin:0;
+    font-size:14.5px;
+    color:var(--text-muted);
+  }
+  .decision dd strong{color:var(--text);font-weight:600;}
+
+  @media (max-width:720px){
+    .decision{grid-template-columns:1fr;gap:6px;}
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <p class="eyebrow">System design — single-location tier, v1</p>
+  <h1>Shiftly Architecture</h1>
+  <p class="intro">How the scheduling app is put together for the single-location launch, and where the multi-location (Tier 2) subscription slots in later without a rebuild. <strong>Solid boxes ship in v1; dashed boxes are Tier 2</strong> — modeled now, built when a customer actually opens a second location.</p>
+
+  <section>
+    <h2>Component &amp; data-flow diagram</h2>
+    <figure>
+      <div class="diagram-frame">
+        <svg viewBox="0 0 1280 800" role="img" aria-label="Architecture diagram showing owner and staff client apps talking through an API gateway to five backend services, backed by a shared Postgres database, with SMS/push and payroll systems as external integrations, and two dashed Tier-2 components — a Redis cache and a cross-location reporting service.">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+            </marker>
+          </defs>
+
+          <!-- ===== connectors (drawn first, under boxes) ===== -->
+          <g fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.8">
+            <!-- clients -> gateway -->
+            <path d="M280,110 L560,168" marker-end="url(#arrow)"/>
+            <path d="M640,110 L640,168" marker-end="url(#arrow)"/>
+            <path d="M880,110 L680,168" marker-end="url(#arrow)"/>
+          </g>
+          <g font-family="IBM Plex Mono, monospace" font-size="11.5" fill="currentColor" opacity="0.85">
+            <text x="330" y="148" text-anchor="middle">build &amp; publish</text>
+            <text x="655" y="145" text-anchor="middle">monitor coverage</text>
+            <text x="790" y="148" text-anchor="middle">view / swap / drop</text>
+          </g>
+
+          <!-- gateway -> services -->
+          <g fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.8">
+            <path d="M560,230 L200,286" marker-end="url(#arrow)"/>
+            <path d="M600,230 L620,286" marker-end="url(#arrow)"/>
+            <path d="M720,230 L1080,286" marker-end="url(#arrow)"/>
+          </g>
+          <g font-family="IBM Plex Mono, monospace" font-size="11.5" fill="currentColor" opacity="0.85">
+            <text x="330" y="270" text-anchor="middle">schedule CRUD</text>
+            <text x="600" y="270" text-anchor="middle">auth, roles, availability</text>
+            <text x="920" y="270" text-anchor="middle">generate export</text>
+          </g>
+
+          <!-- scheduling <-> compliance -->
+          <path d="M266,330 L294,330" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.8"/>
+          <text x="280" y="316" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="currentColor" opacity="0.85">validate</text>
+
+          <!-- scheduling -> notifications (on publish) -->
+          <path d="M266,320 C 500,300 650,300 786,320" fill="none" stroke="var(--accent)" stroke-width="1.75" marker-end="url(#arrow)"/>
+          <text x="520" y="298" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="var(--accent)">on publish, notify staff</text>
+
+          <!-- services -> data / external row -->
+          <g fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.8">
+            <path d="M160,370 L280,466" marker-end="url(#arrow)"/>
+            <path d="M640,370 L500,466" marker-end="url(#arrow)"/>
+            <path d="M880,370 L880,466" marker-end="url(#arrow)"/>
+            <path d="M1120,370 L1120,466" marker-end="url(#arrow)"/>
+          </g>
+          <g font-family="IBM Plex Mono, monospace" font-size="11.5" fill="currentColor" opacity="0.85">
+            <text x="255" y="425" text-anchor="middle">read / write shifts</text>
+            <text x="520" y="425" text-anchor="middle">org &#8594; location &#8594; staff</text>
+            <text x="900" y="425" text-anchor="middle">push + SMS</text>
+            <text x="1140" y="425" text-anchor="middle">CSV export</text>
+          </g>
+
+          <!-- planned tier-2 connectors (dashed) -->
+          <g fill="none" stroke="var(--planned)" stroke-width="1.5" stroke-dasharray="5 4">
+            <path d="M160,370 L160,606" marker-end="url(#arrow)"/>
+            <path d="M640,370 L640,606" marker-end="url(#arrow)"/>
+          </g>
+          <g font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--planned)">
+            <text x="175" y="500" text-anchor="start">cache reads</text>
+            <text x="175" y="514" text-anchor="start">(tier 2)</text>
+            <text x="655" y="500" text-anchor="start">aggregate hours</text>
+            <text x="655" y="514" text-anchor="start">across locations (tier 2)</text>
+          </g>
+
+          <!-- async notification side-channel back to staff mobile -->
+          <path d="M980,510 L1250,510 L1250,75 L992,75" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 4" marker-end="url(#arrow)" opacity="0.75"/>
+          <text x="1257" y="300" font-family="IBM Plex Mono, monospace" font-size="11" fill="currentColor" opacity="0.85" transform="rotate(90 1257 300)" text-anchor="middle">push / SMS alert delivered</text>
+
+          <!-- ===== Row A: clients ===== -->
+          <g>
+            <rect x="170" y="40" width="220" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+            <text x="280" y="70" text-anchor="middle" font-size="13.5" font-weight="600" fill="currentColor">Owner Web App</text>
+            <text x="280" y="90" text-anchor="middle" font-size="11.5" fill="currentColor" opacity="0.7">schedule builder (desktop)</text>
+          </g>
+          <g>
+            <rect x="530" y="40" width="220" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+            <text x="640" y="70" text-anchor="middle" font-size="13.5" font-weight="600" fill="currentColor">Owner Mobile App</text>
+            <text x="640" y="90" text-anchor="middle" font-size="11.5" fill="currentColor" opacity="0.7">coverage dashboard</text>
+          </g>
+          <g>
+            <rect x="770" y="40" width="220" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+            <text x="880" y="70" text-anchor="middle" font-size="13.5" font-weight="600" fill="currentColor">Staff Mobile App</text>
+            <text x="880" y="90" text-anchor="middle" font-size="11.5" fill="currentColor" opacity="0.7">shifts, swaps, open board</text>
+          </g>
+
+          <!-- ===== Row B: gateway ===== -->
+          <g>
+            <rect x="440" y="170" width="400" height="60" rx="10" fill="var(--surface-2)" stroke="currentColor" stroke-width="1.5" opacity="0.95"/>
+            <text x="640" y="205" text-anchor="middle" font-size="14" font-weight="600" fill="currentColor">API / BFF Gateway</text>
+          </g>
+
+          <!-- ===== Row C: services ===== -->
+          <g>
+            <rect x="60" y="290" width="200" height="80" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
+            <text x="160" y="322" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">Scheduling</text>
+            <text x="160" y="338" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">Service</text>
+            <text x="160" y="358" text-anchor="middle" font-size="10.5" fill="currentColor" opacity="0.7">shifts, templates</text>
+          </g>
+          <g>
+            <rect x="300" y="290" width="200" height="80" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
+            <text x="400" y="322" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">Compliance</text>
+            <text x="400" y="338" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">Rules Engine</text>
+            <text x="400" y="358" text-anchor="middle" font-size="10.5" fill="currentColor" opacity="0.7">rest hours, OT, minors</text>
+          </g>
+          <g>
+            <rect x="540" y="290" width="200" height="80" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
+            <text x="640" y="322" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">Org &amp; Staff</text>
+            <text x="640" y="338" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">Service</text>
+            <text x="640" y="358" text-anchor="middle" font-size="10.5" fill="currentColor" opacity="0.7">roles, availability</text>
+          </g>
+          <g>
+            <rect x="780" y="290" width="200" height="80" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
+            <text x="880" y="322" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">Notifications</text>
+            <text x="880" y="338" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">Service</text>
+            <text x="880" y="358" text-anchor="middle" font-size="10.5" fill="currentColor" opacity="0.7">push, SMS fallback</text>
+          </g>
+          <g>
+            <rect x="1020" y="290" width="200" height="80" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
+            <text x="1120" y="322" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">Payroll Export</text>
+            <text x="1120" y="338" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">Service</text>
+            <text x="1120" y="358" text-anchor="middle" font-size="10.5" fill="currentColor" opacity="0.7">CSV generation</text>
+          </g>
+
+          <!-- ===== Row D: data + external ===== -->
+          <g>
+            <rect x="60" y="470" width="680" height="80" rx="10" fill="var(--data-soft)" stroke="var(--data)" stroke-width="1.5"/>
+            <text x="400" y="502" text-anchor="middle" font-size="13.5" font-weight="600" fill="currentColor">Postgres — primary datastore</text>
+            <text x="400" y="522" text-anchor="middle" font-size="11" font-family="IBM Plex Mono, monospace" fill="currentColor" opacity="0.75">organization &#8594; location &#8594; staff &#8594; shifts</text>
+          </g>
+          <g>
+            <rect x="780" y="470" width="200" height="80" rx="10" fill="var(--external-soft)" stroke="var(--external)" stroke-width="1.5"/>
+            <text x="880" y="505" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">SMS / Push</text>
+            <text x="880" y="521" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">Provider</text>
+            <text x="880" y="538" text-anchor="middle" font-size="10" fill="currentColor" opacity="0.7">external</text>
+          </g>
+          <g>
+            <rect x="1020" y="470" width="200" height="80" rx="10" fill="var(--external-soft)" stroke="var(--external)" stroke-width="1.5"/>
+            <text x="1120" y="505" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">Payroll Systems</text>
+            <text x="1120" y="521" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.8">Gusto / ADP / QBO</text>
+            <text x="1120" y="538" text-anchor="middle" font-size="10" fill="currentColor" opacity="0.7">external</text>
+          </g>
+
+          <!-- ===== Row E: planned tier-2 ===== -->
+          <g>
+            <rect x="60" y="606" width="200" height="60" rx="10" fill="none" stroke="var(--planned)" stroke-width="1.5" stroke-dasharray="5 4"/>
+            <text x="160" y="631" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--planned)">Redis Cache</text>
+            <text x="160" y="647" text-anchor="middle" font-size="10" fill="var(--planned)" opacity="0.85">tier 2 — perf only</text>
+          </g>
+          <g>
+            <rect x="540" y="606" width="200" height="60" rx="10" fill="none" stroke="var(--planned)" stroke-width="1.5" stroke-dasharray="5 4"/>
+            <text x="640" y="627" text-anchor="middle" font-size="12" font-weight="600" fill="var(--planned)">Cross-Location</text>
+            <text x="640" y="641" text-anchor="middle" font-size="12" font-weight="600" fill="var(--planned)">Reporting</text>
+            <text x="640" y="656" text-anchor="middle" font-size="10" fill="var(--planned)" opacity="0.85">tier 2 — chain plan</text>
+          </g>
+
+          <!-- ===== legend ===== -->
+          <g transform="translate(60,710)" font-size="12">
+            <rect x="0" y="0" width="16" height="16" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+            <text x="24" y="13" fill="currentColor">Client app</text>
+
+            <rect x="140" y="0" width="16" height="16" rx="4" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
+            <text x="164" y="13" fill="currentColor">Backend service</text>
+
+            <rect x="320" y="0" width="16" height="16" rx="4" fill="var(--data-soft)" stroke="var(--data)" stroke-width="1.5"/>
+            <text x="344" y="13" fill="currentColor">Data store</text>
+
+            <rect x="460" y="0" width="16" height="16" rx="4" fill="var(--external-soft)" stroke="var(--external)" stroke-width="1.5"/>
+            <text x="484" y="13" fill="currentColor">External system</text>
+
+            <rect x="640" y="0" width="16" height="16" rx="4" fill="none" stroke="var(--planned)" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <text x="664" y="13" fill="currentColor">Planned — Tier 2</text>
+          </g>
+        </svg>
+      </div>
+      <figcaption>Owner and staff clients talk to a single API gateway, which fronts five services. The scheduling service checks every shift against the compliance engine before it can save, then fires the notification service on publish — which is the only thing on the async side-channel back to the staff app. Dashed boxes (Redis cache, cross-location reporting) are the Tier 2 shape from the multi-location subscription discussion — modeled but not built for v1.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Service responsibilities</h2>
+    <table>
+      <thead>
+        <tr><th style="width:22%;">Service</th><th>Owns</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="svc-name">scheduling-service</span><br><span class="badge badge-v1">v1</span></td>
+          <td class="svc-desc">Shift CRUD, weekly templates, "copy last week," labor-cost rollup against budget. Calls the compliance engine synchronously before any save commits.</td>
+        </tr>
+        <tr>
+          <td><span class="svc-name">compliance-engine</span><br><span class="badge badge-v1">v1</span></td>
+          <td class="svc-desc">Per-location rule sets: minimum rest between shifts (no clopening), overtime across blended roles, minor-labor hour limits. Kept as its own service specifically so a location's fair-workweek city rules don't bloat scheduling logic.</td>
+        </tr>
+        <tr>
+          <td><span class="svc-name">org-staff-service</span><br><span class="badge badge-v1">v1</span></td>
+          <td class="svc-desc">Organization &#8594; Location &#8594; Staff hierarchy, roles/permissions, availability (kept distinct from time-off requests). Single-location v1 exposes one location per org; Tier 2 unlocks more.</td>
+        </tr>
+        <tr>
+          <td><span class="svc-name">notifications-service</span><br><span class="badge badge-v1">v1</span></td>
+          <td class="svc-desc">Push-first delivery with automatic SMS fallback, including a tap-to-view link for staff who haven't installed the app. Fires on publish, shift-swap events, and open-shift alerts.</td>
+        </tr>
+        <tr>
+          <td><span class="svc-name">payroll-export-service</span><br><span class="badge badge-v1">v1</span></td>
+          <td class="svc-desc">Generates a payroll-ready CSV (Gusto / ADP / QuickBooks column formats) from confirmed hours. No live payroll API integration in v1 &mdash; that's deliberately out of scope for the wedge.</td>
+        </tr>
+        <tr>
+          <td><span class="svc-name">redis-cache</span><br><span class="badge badge-tier2">tier 2</span></td>
+          <td class="svc-desc">Read-through cache for schedule views. Not needed until multi-location read volume justifies it &mdash; added when it's a measured problem, not before.</td>
+        </tr>
+        <tr>
+          <td><span class="svc-name">cross-location-reporting</span><br><span class="badge badge-tier2">tier 2</span></td>
+          <td class="svc-desc">Consolidated labor-cost and coverage reporting across an owner's locations &mdash; the feature that actually justifies the chain-wide subscription tier.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Data hierarchy</h2>
+    <figure>
+      <div class="diagram-frame">
+        <svg viewBox="0 0 900 340" role="img" aria-label="Tree diagram: one Organization has many Locations, each Location has many Staff, each Staff member has many Shifts. A second Location box is dashed, representing the Tier 2 multi-location case modeled in the schema from day one but not exposed in the v1 product.">
+          <defs>
+            <marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+            </marker>
+          </defs>
+
+          <g fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.8">
+            <path d="M450,80 L300,150" marker-end="url(#arrow2)"/>
+            <path d="M300,190 L300,230" marker-end="url(#arrow2)"/>
+            <path d="M300,270 L300,306" marker-end="url(#arrow2)"/>
+          </g>
+          <path d="M450,80 L600,150" fill="none" stroke="var(--planned)" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow2)"/>
+
+          <g font-family="IBM Plex Mono, monospace" font-size="11" fill="currentColor" opacity="0.85">
+            <text x="345" y="120" text-anchor="middle">has many</text>
+            <text x="330" y="215" text-anchor="middle">has many</text>
+            <text x="330" y="292" text-anchor="middle">has many</text>
+          </g>
+          <text x="555" y="120" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--planned)">tier 2</text>
+
+          <rect x="350" y="40" width="200" height="60" rx="10" fill="var(--surface-2)" stroke="currentColor" stroke-width="1.5"/>
+          <text x="450" y="66" text-anchor="middle" font-size="13.5" font-weight="600" fill="currentColor">Organization</text>
+          <text x="450" y="84" text-anchor="middle" font-size="10.5" fill="currentColor" opacity="0.7">"Dana Whitfield's account"</text>
+
+          <rect x="200" y="150" width="200" height="60" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+          <text x="300" y="176" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">Location</text>
+          <text x="300" y="194" text-anchor="middle" font-size="10.5" fill="currentColor" opacity="0.7">Amber &amp; Oak</text>
+
+          <rect x="500" y="150" width="200" height="60" rx="10" fill="none" stroke="var(--planned)" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <text x="600" y="176" text-anchor="middle" font-size="13" font-weight="600" fill="var(--planned)">Location</text>
+          <text x="600" y="194" text-anchor="middle" font-size="10.5" fill="var(--planned)" opacity="0.85">2nd site, when opened</text>
+
+          <rect x="200" y="230" width="200" height="40" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
+          <text x="300" y="255" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">Staff (5)</text>
+
+          <rect x="200" y="306" width="200" height="34" rx="10" fill="var(--data-soft)" stroke="var(--data)" stroke-width="1.5"/>
+          <text x="300" y="328" text-anchor="middle" font-size="12.5" font-weight="600" fill="currentColor">Shifts</text>
+        </svg>
+      </div>
+      <figcaption>The v1 schema already models Organization &#8594; Location &#8594; Staff &#8594; Shifts, even though the single-location product only ever shows one Location. That's the one piece of Tier 2 built ahead of need: retrofitting a location layer onto a schema that assumed one location per account is the expensive migration to avoid.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Key decisions</h2>
+    <dl class="decisions">
+      <div class="decision">
+        <dt>Multi-tenant schema, single-tenant UI</dt>
+        <dd>Org &#8594; Location &#8594; Staff is in the database from day one; the v1 product simply never renders a location switcher. <strong>Why:</strong> this is the one structural decision that's genuinely expensive to retrofit later.</dd>
+      </div>
+      <div class="decision">
+        <dt>Compliance as its own service</dt>
+        <dd>Fair-workweek rules vary by city, not by tenant plan. Isolating them keeps a Chicago location's rule set from leaking into a Texas location's scheduling logic.</dd>
+      </div>
+      <div class="decision">
+        <dt>Push-first, SMS-always-works</dt>
+        <dd>Every notification has an SMS fallback with a tap-to-view link, so a staff member who picks up one shift a month never has to install anything to see it.</dd>
+      </div>
+      <div class="decision">
+        <dt>Payroll export, not payroll integration</dt>
+        <dd>v1 ships a clean CSV a bookkeeper can hand to Gusto, ADP, or QuickBooks. A live payroll API is exactly the kind of feature-bloat that pushed incumbents upmarket &mdash; it waits until customers actually ask.</dd>
+      </div>
+      <div class="decision">
+        <dt>Cache and cross-location reporting are Tier 2, not launch scope</dt>
+        <dd>Both are drawn dashed on purpose &mdash; real enough to design around, not real enough to build before a paying multi-location customer needs them.</dd>
+      </div>
+    </dl>
+  </section>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: oklch(97% 0.012 75);
+    --surface: oklch(99% 0.004 75);
+    --border: oklch(90% 0.015 75);
+    --text: oklch(24% 0.02 55);
+    --text-muted: oklch(52% 0.02 60);
+    --accent: oklch(52% 0.14 40);
+    --accent-tint: oklch(93% 0.035 40);
+    --warn: oklch(48% 0.16 25);
+    --warn-tint: oklch(93% 0.04 25);
+    --warn-border: oklch(78% 0.08 25);
+    --open-text: oklch(45% 0.10 80);
+    --open-tint: oklch(93% 0.05 85);
+    --open-border: oklch(78% 0.09 85);
+    --role-server: oklch(55% 0.10 70);
+    --role-server-tint: oklch(93% 0.035 70);
+    --role-host: oklch(52% 0.10 145);
+    --role-host-tint: oklch(93% 0.035 145);
+    --role-support: oklch(50% 0.09 295);
+    --role-support-tint: oklch(93% 0.03 295);
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:'Public Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);}
+  a{color:var(--accent);text-decoration:none;}
+  button{font-family:inherit;cursor:pointer;}
+</style>
+</helmet>
+
+<div style="display:flex;flex-direction:column;width:390px;height:844px;background:var(--bg);overflow:hidden;">
+
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:22px 22px 4px;flex-shrink:0;">
+    <div style="display:flex;flex-direction:column;">
+      <span style="font-size:12px;color:var(--text-muted);font-weight:700;letter-spacing:0.03em;">AMBER &amp; OAK</span>
+      <span style="font-size:21px;font-weight:800;">Hi, Maria</span>
+    </div>
+    <div style="position:relative;width:44px;height:44px;border-radius:50%;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" style="color:var(--text-muted);"><path d="M6 8a6 6 0 1112 0c0 5 2 6 2 6H4s2-1 2-6z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 20a2.5 2.5 0 005 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <div style="position:absolute;top:8px;right:9px;width:9px;height:9px;border-radius:50%;background:var(--warn);border:2px solid var(--surface);"></div>
+    </div>
+  </div>
+
+  <div style="display:flex;padding:14px 22px 10px;gap:6px;flex-shrink:0;">
+    <button style="flex:1;min-height:44px;background:var(--accent-tint);color:var(--accent);border:none;border-radius:10px;font-size:13px;font-weight:800;">This week</button>
+    <button style="flex:1;min-height:44px;background:transparent;color:var(--text-muted);border:none;border-radius:10px;font-size:13px;font-weight:700;">Next week</button>
+  </div>
+
+  <div style="flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:6px 22px 16px;">
+
+    <span style="font-size:12px;color:var(--text-muted);font-weight:800;text-transform:uppercase;letter-spacing:0.03em;padding:4px 0 0;">Upcoming shifts</span>
+
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <div style="display:flex;flex-direction:column;"><span style="font-size:12px;color:var(--text-muted);font-weight:700;">TODAY &middot; THU MAR 12</span><span style="font-size:16px;font-weight:800;">4:00p &ndash; 10:00p</span></div>
+        <span style="font-size:11px;font-weight:800;color:var(--role-server);background:var(--role-server-tint);padding:5px 10px;border-radius:20px;">Server</span>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button style="flex:1;min-height:44px;background:var(--surface);border:1.5px solid var(--border);border-radius:10px;font-size:13px;font-weight:700;color:var(--text);">Request swap</button>
+        <button style="flex:1;min-height:44px;background:var(--warn-tint);border:1.5px solid var(--warn-border);border-radius:10px;font-size:13px;font-weight:700;color:var(--warn);">Drop shift</button>
+      </div>
+    </div>
+
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <div style="display:flex;flex-direction:column;"><span style="font-size:12px;color:var(--text-muted);font-weight:700;">FRI &middot; MAR 13</span><span style="font-size:16px;font-weight:800;">5:00p &ndash; 11:00p</span></div>
+        <span style="font-size:11px;font-weight:800;color:var(--role-server);background:var(--role-server-tint);padding:5px 10px;border-radius:20px;">Server</span>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button style="flex:1;min-height:44px;background:var(--surface);border:1.5px solid var(--border);border-radius:10px;font-size:13px;font-weight:700;color:var(--text);">Request swap</button>
+        <button style="flex:1;min-height:44px;background:var(--warn-tint);border:1.5px solid var(--warn-border);border-radius:10px;font-size:13px;font-weight:700;color:var(--warn);">Drop shift</button>
+      </div>
+    </div>
+
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <div style="display:flex;flex-direction:column;"><span style="font-size:12px;color:var(--text-muted);font-weight:700;">SAT &middot; MAR 14</span><span style="font-size:16px;font-weight:800;">12:00p &ndash; 6:00p</span></div>
+        <span style="font-size:11px;font-weight:800;color:var(--role-server);background:var(--role-server-tint);padding:5px 10px;border-radius:20px;">Server</span>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button style="flex:1;min-height:44px;background:var(--surface);border:1.5px solid var(--border);border-radius:10px;font-size:13px;font-weight:700;color:var(--text);">Request swap</button>
+        <button style="flex:1;min-height:44px;background:var(--warn-tint);border:1.5px solid var(--warn-border);border-radius:10px;font-size:13px;font-weight:700;color:var(--warn);">Drop shift</button>
+      </div>
+    </div>
+
+    <span style="font-size:12px;color:var(--text-muted);font-weight:800;text-transform:uppercase;letter-spacing:0.03em;padding:8px 0 0;">Open shifts near you</span>
+
+    <div style="background:var(--open-tint);border:1px solid var(--open-border);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <div style="display:flex;flex-direction:column;"><span style="font-size:12px;color:var(--open-text);font-weight:700;">SAT &middot; MAR 14</span><span style="font-size:16px;font-weight:800;">6:00p &ndash; 12:00a</span></div>
+        <span style="font-size:11px;font-weight:800;color:var(--role-support);background:var(--role-support-tint);padding:5px 10px;border-radius:20px;">Support</span>
+      </div>
+      <button style="width:100%;min-height:44px;background:var(--accent);border:none;border-radius:10px;font-size:13px;font-weight:800;color:#fff;">Claim shift</button>
+    </div>
+
+  </div>
+
+  <div style="display:flex;border-top:1px solid var(--border);background:var(--surface);padding:10px 12px 16px;flex-shrink:0;">
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--accent);">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="2"/><path d="M3 9h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span style="font-size:11px;font-weight:800;">Schedule</span>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--text-muted);">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M17 3l4 4-4 4M21 7H9M7 21l-4-4 4-4M3 17h12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span style="font-size:11px;font-weight:600;">Swaps</span>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--text-muted);">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span style="font-size:11px;font-weight:600;">Open shifts</span>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--text-muted);">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/><path d="M4 20c0-4.4 3.6-7 8-7s8 2.6 8 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span style="font-size:11px;font-weight:600;">Profile</span>
+    </div>
+  </div>
+
+</div>
+</x-dc>
+</body>
+</html>
